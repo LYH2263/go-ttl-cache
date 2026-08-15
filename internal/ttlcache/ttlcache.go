@@ -26,8 +26,7 @@ func (c *Cache) Get(key string) (string, bool) {
 	if !ok {
 		return "", false
 	}
-	// BUG: wrong comparison direction — treats not-yet-expired as expired
-	if !c.now().After(it.exp) {
+	if !c.now().Before(it.exp) {
 		delete(c.m, key)
 		return "", false
 	}
